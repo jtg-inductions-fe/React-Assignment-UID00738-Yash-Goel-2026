@@ -4,7 +4,22 @@
  */
 export const COLORS = {
     PRIMARY: {
-        MAIN: '#0E9F6E',
+        MAIN: '#1976d2',
+    },
+    SECONDARY: {
+        MAIN: '#9c27b0',
+    },
+    ERROR: {
+        MAIN: '#d32f2f',
+    },
+    WARNING: {
+        MAIN: '#ed6c02',
+    },
+    INFO: {
+        MAIN: '#0288d1',
+    },
+    SUCCESS: {
+        MAIN: '#2e7d32',
     },
 };
 
