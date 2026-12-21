@@ -12,7 +12,19 @@
             "@store": ["store/index.ts"],
             "@store/*": ["store/*"],
             "@layouts": ["layouts/index.ts"],
-            "@layouts/*": ["layouts/*"]
+            "@layouts/*": ["layouts/*"],
+            "@types": ["types/index.ts"],
+            "@types/*": ["types/*"],
+            "@components": ["components/index.ts"],
+            "@components/*": ["components/*"],
+            "@pages": ["pages/index.ts"],
+            "@pages/*": ["pages/*"],
+            "@containers": ["containers/index.ts"],
+            "@containers/*": ["containers/*"],
+            "@services": ["services/index.ts"],
+            "@services/*": ["services/*"],
+            "@guards": ["guards/index.ts"],
+            "@guards/*": ["guards/*"]
         }
     }
 }

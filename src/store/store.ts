@@ -1,8 +1,12 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit';
 import { configureStore } from '@reduxjs/toolkit';
 
+import UserSearchReducer from '@store/userSearchSlice/userSearch.slice';
+
 export const store = configureStore({
-    reducer: {},
+    reducer: {
+        userSearch: UserSearchReducer,
+    },
 });
 
 // Infer the type of `store`
