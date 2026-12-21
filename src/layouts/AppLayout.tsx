@@ -1,10 +1,17 @@
 import { Outlet } from 'react-router';
 
-import { Box } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 
-export const AppLayout = () => (
-    <>
-        <Box>This is my app layout, here i will put the nav</Box>
-        <Outlet />
-    </>
-);
+import { Navbar } from '@containers';
+
+export function AppLayout() {
+    return (
+        <Stack sx={{ minHeight: '100vh' }}>
+            <Navbar />
+
+            <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
+                <Outlet />
+            </Box>
+        </Stack>
+    );
+}

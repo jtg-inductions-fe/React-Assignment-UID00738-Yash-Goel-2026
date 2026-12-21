@@ -1,0 +1,169 @@
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import LanguageIcon from '@mui/icons-material/Language';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import PeopleOutlineIcon from '@mui/icons-material/PeopleOutline';
+import {
+    Avatar,
+    Box,
+    Grid,
+    Link,
+    Paper,
+    Stack,
+    Typography,
+} from '@mui/material';
+
+import { UserProfile } from '@types';
+
+export function UserInfoBox({ user }: { user: UserProfile }) {
+    return (
+        <Paper
+            elevation={2}
+            sx={{
+                p: { xs: 2.5, sm: 4 },
+                borderRadius: 3,
+                maxWidth: 800,
+                mx: 'auto',
+            }}
+        >
+            <Grid container spacing={4} alignItems="center">
+                {/* Left Half: User Avatar */}
+                <Grid
+                    item
+                    xs={12}
+                    sm={4}
+                    sx={{
+                        display: 'flex',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Avatar
+                        src={user.avatarUrl}
+                        alt={user.username}
+                        sx={{
+                            width: { xs: 120, sm: 160 },
+                            height: { xs: 120, sm: 160 },
+                            border: '3px solid',
+                            borderColor: 'divider',
+                        }}
+                    />
+                </Grid>
+
+                {/* Right Half: User Details */}
+                <Grid item xs={12} sm={8}>
+                    <Stack spacing={1.5}>
+                        {/* Username */}
+                        <Typography variant="h4" fontWeight={700}>
+                            {user.username}
+                        </Typography>
+
+                        {/* Bio */}
+                        <Typography variant="body1" color="text.secondary">
+                            {user.bio}
+                        </Typography>
+
+                        {/* Following / Followers */}
+                        <Box
+                            sx={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 1,
+                            }}
+                        >
+                            <PeopleOutlineIcon
+                                fontSize="small"
+                                color="action"
+                            />
+                            <Typography variant="body2">
+                                <strong>
+                                    {user.followers.toLocaleString()}
+                                </strong>{' '}
+                                followers
+                                {' · '}
+                                <strong>{user.following}</strong> following
+                            </Typography>
+                        </Box>
+
+                        {/* Location */}
+                        <Box
+                            sx={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 1,
+                            }}
+                        >
+                            <LocationOnOutlinedIcon
+                                fontSize="small"
+                                color="action"
+                            />
+                            <Typography variant="body2">
+                                {user.location}
+                            </Typography>
+                        </Box>
+
+                        {/* Links & Email */}
+                        <Stack spacing={0.75} sx={{ pt: 0.5 }}>
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: 1,
+                                }}
+                            >
+                                <GitHubIcon fontSize="small" color="action" />
+                                <Link
+                                    href={user.githubUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    variant="body2"
+                                    underline="hover"
+                                >
+                                    {user.githubUrl}
+                                </Link>
+                            </Box>
+
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: 1,
+                                }}
+                            >
+                                <LanguageIcon fontSize="small" color="action" />
+                                <Link
+                                    href={user.blog}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    variant="body2"
+                                    underline="hover"
+                                >
+                                    {user.blog}
+                                </Link>
+                            </Box>
+
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: 1,
+                                }}
+                            >
+                                <EmailOutlinedIcon
+                                    fontSize="small"
+                                    color="action"
+                                />
+                                <Link
+                                    href={`mailto:${user.email}`}
+                                    variant="body2"
+                                    underline="hover"
+                                >
+                                    {user.email}
+                                </Link>
+                            </Box>
+                        </Stack>
+                    </Stack>
+                </Grid>
+            </Grid>
+        </Paper>
+    );
+}
