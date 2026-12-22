@@ -1,4 +1,4 @@
-import type { UserConfig } from 'vite';
+import type { ViteUserConfig } from 'vitest/config';
 import { defineConfig, loadEnv } from 'vite';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import tsconfigPaths from 'vite-tsconfig-paths';
@@ -6,8 +6,13 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import react from '@vitejs/plugin-react';
 
 /* Common Config for both PROD and DEV mode */
-const commonConfig: UserConfig = {
+const commonConfig: ViteUserConfig = {
     plugins: [react(), tsconfigPaths()],
+    test: {
+        environment: 'jsdom',
+        setupFiles: ['./src/test/setup.ts'],
+        globals: true,
+    },
     /* Customizing build folder structure */
     build: {
         /* 
@@ -31,7 +36,7 @@ const commonConfig: UserConfig = {
     },
 };
 
-export default defineConfig(({ mode }): UserConfig => {
+export default defineConfig(({ mode }): ViteUserConfig => {
     /* Load environment variables based on the mode */
     const env = loadEnv(mode, process.cwd(), '');
     const PORT = parseInt(env.PORT) || undefined;
