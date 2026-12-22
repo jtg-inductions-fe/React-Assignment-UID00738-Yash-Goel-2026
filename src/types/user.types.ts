@@ -11,8 +11,8 @@ export interface UserProfile {
 }
 
 export interface GitHubUserSearchResponse {
-    avatarUrl: string;
-    username: string;
+    avatar_url: string;
+    name: string;
     location: string;
     followers: number;
     following: number;

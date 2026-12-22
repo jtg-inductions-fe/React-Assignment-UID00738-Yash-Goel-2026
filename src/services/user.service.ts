@@ -21,14 +21,14 @@ export async function fetchUserById(
         (await response.json()) as GitHubUserSearchResponse;
 
     return {
-        avatarUrl: data.avatarUrl,
-        username: data.username,
+        avatarUrl: data.avatar_url,
+        username: data.name || 'No name specified',
         location: data.location || 'Not specified',
         followers: data.followers,
         following: data.following,
         bio: data.bio || 'No bio available.',
         githubUrl: data.html_url,
-        blog: data.blog || '',
-        email: data.email || '',
+        blog: data.blog || 'No blogs available',
+        email: data.email || 'No email provided',
     };
 }
