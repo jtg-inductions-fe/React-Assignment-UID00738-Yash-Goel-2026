@@ -6,44 +6,44 @@ import InterLightWOFF2 from '@assets/fonts/inter/Inter-Light.woff2';
 import InterMediumWOFF2 from '@assets/fonts/inter/Inter-Medium.woff2';
 import InterRegularWOFF2 from '@assets/fonts/inter/inter-regular.woff2';
 
-const fontFaceDeclarations = `
-      @font-face {
-        font-display: swap; 
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 300;
-        src: url(${InterLightWOFF2}) format('woff2')
-      };
-       @font-face {
-        font-display: swap; 
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 400;
-        src: url(${InterRegularWOFF2}) format('woff2')
-      };
-      @font-face {
-        font-display: swap; 
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 500;
-        src: url(${InterMediumWOFF2}) format('woff2')
-      };
-      @font-face {
-        font-display: swap; 
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 700;
-        src: url(${InterBoldWOFF2}) format('woff2')
-      };
-    `;
-
 export const components: Components = {
     MuiCssBaseline: {
-        styleOverrides: {
-            html: {
-                fontSize: '62.5%',
-            },
-            fontFaceDeclarations,
-        },
+        styleOverrides: `
+            html {
+                font-size: 62.5%;
+            }
+
+            @font-face {
+                font-display: swap;
+                font-family: 'Inter';
+                font-style: normal;
+                font-weight: 300;
+                src: url(${InterLightWOFF2}) format('woff2');
+            }
+
+            @font-face {
+                font-display: swap;
+                font-family: 'Inter';
+                font-style: normal;
+                font-weight: 400;
+                src: url(${InterRegularWOFF2}) format('woff2');
+            }
+
+            @font-face {
+                font-display: swap;
+                font-family: 'Inter';
+                font-style: normal;
+                font-weight: 500;
+                src: url(${InterMediumWOFF2}) format('woff2');
+            }
+
+            @font-face {
+                font-display: swap;
+                font-family: 'Inter';
+                font-style: normal;
+                font-weight: 700;
+                src: url(${InterBoldWOFF2}) format('woff2');
+            }
+        `,
     },
 };
