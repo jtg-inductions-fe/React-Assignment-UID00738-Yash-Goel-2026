@@ -1,11 +1,13 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit';
 import { configureStore } from '@reduxjs/toolkit';
 
+import UserAuthReducer from '@store/authSlice/auth.slice';
 import UserSearchReducer from '@store/userSearchSlice/userSearch.slice';
 
 export const store = configureStore({
     reducer: {
         userSearch: UserSearchReducer,
+        userAuth: UserAuthReducer,
     },
 });
 
