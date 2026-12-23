@@ -1,17 +1,39 @@
 export interface UserProfile {
-    avatarUrl: string;
-    username: string | null;
+    avatar_url: string;
+    name: string | null;
+    login: string;
     location: string | null;
     followers: number;
     following: number;
     bio: string | null;
-    githubUrl: string;
+    html_url: string;
     blog: string | null;
     email: string | null;
 }
 
+export interface AuthenticatedUserProfile {
+    id: number;
+    login: string;
+    avatar_url: string;
+    html_url: string;
+    type: string;
+
+    name: string | null;
+    company: string | null;
+    location: string | null;
+    followers: number;
+    following: number;
+    bio: string | null;
+    blog: string | null;
+    email: string | null;
+    public_repos: number;
+    public_gists: number;
+    created_at: string;
+}
+
 export interface GitHubUserSearchResponse {
     avatar_url: string;
+    login: string;
     name: string;
     location: string;
     followers: number;
@@ -29,7 +51,7 @@ export interface SearchState {
 }
 
 export interface UserState {
-    myProfile: UserProfile | null;
+    myProfile: AuthenticatedUserProfile | null;
     search: SearchState | null;
 }
 
