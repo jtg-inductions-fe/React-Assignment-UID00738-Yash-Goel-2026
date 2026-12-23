@@ -6,3 +6,5 @@ export {
     clearUserSearch,
     getUserProfile,
 } from './userSearchSlice/userSearch.slice';
+
+export { login, logout, clearAuthError } from './authSlice/auth.slice';

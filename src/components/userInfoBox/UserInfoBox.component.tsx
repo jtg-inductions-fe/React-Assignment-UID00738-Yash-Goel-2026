@@ -13,9 +13,20 @@ import {
     Typography,
 } from '@mui/material';
 
-import { UserProfile } from '@types';
+import { AuthenticatedUserProfile, UserProfile } from '@types';
 
-export function UserInfoBox({ user }: { user: UserProfile }) {
+interface UserInfoBoxProps {
+    user: UserProfile | AuthenticatedUserProfile;
+}
+
+export function UserInfoBox({ user }: UserInfoBoxProps) {
+    // Ensure blog URL has a protocol so it doesn't resolve as a relative path
+    const formattedBlogUrl = user.blog
+        ? user.blog.startsWith('http://') || user.blog.startsWith('https://')
+            ? user.blog
+            : `https://${user.blog}`
+        : null;
+
     return (
         <Paper
             elevation={2}
@@ -38,8 +49,8 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                     }}
                 >
                     <Avatar
-                        src={user.avatarUrl}
-                        alt={user.username}
+                        src={user.avatar_url}
+                        alt={user.name || user.login || 'User avatar'}
                         sx={{
                             width: { xs: 120, sm: 160 },
                             height: { xs: 120, sm: 160 },
@@ -52,14 +63,24 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                 {/* Right Half: User Details */}
                 <Grid item xs={12} sm={8}>
                     <Stack spacing={1.5}>
-                        {/* Username */}
-                        <Typography variant="h4" fontWeight={700}>
-                            {user.username}
-                        </Typography>
+                        {/* Name & Handle */}
+                        <Box>
+                            <Typography variant="h4" fontWeight={700}>
+                                {user.name || user.login || 'No name specified'}
+                            </Typography>
+                            {user.login && (
+                                <Typography
+                                    variant="subtitle1"
+                                    color="text.secondary"
+                                >
+                                    @{user.login}
+                                </Typography>
+                            )}
+                        </Box>
 
                         {/* Bio */}
                         <Typography variant="body1" color="text.secondary">
-                            {user.bio}
+                            {user.bio || 'No bio provided'}
                         </Typography>
 
                         {/* Following / Followers */}
@@ -80,7 +101,10 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                                 </strong>{' '}
                                 followers
                                 {' · '}
-                                <strong>{user.following}</strong> following
+                                <strong>
+                                    {user.following.toLocaleString()}
+                                </strong>{' '}
+                                following
                             </Typography>
                         </Box>
 
@@ -97,7 +121,7 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                                 color="action"
                             />
                             <Typography variant="body2">
-                                {user.location}
+                                {user.location || 'No location specified'}
                             </Typography>
                         </Box>
 
@@ -112,13 +136,14 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                             >
                                 <GitHubIcon fontSize="small" color="action" />
                                 <Link
-                                    href={user.githubUrl}
+                                    href={user.html_url}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     variant="body2"
                                     underline="hover"
+                                    sx={{ wordBreak: 'break-all' }}
                                 >
-                                    {user.githubUrl}
+                                    {user.html_url}
                                 </Link>
                             </Box>
 
@@ -130,15 +155,25 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                                 }}
                             >
                                 <LanguageIcon fontSize="small" color="action" />
-                                <Link
-                                    href={user.blog}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    variant="body2"
-                                    underline="hover"
-                                >
-                                    {user.blog}
-                                </Link>
+                                {formattedBlogUrl ? (
+                                    <Link
+                                        href={formattedBlogUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        variant="body2"
+                                        underline="hover"
+                                        sx={{ wordBreak: 'break-all' }}
+                                    >
+                                        {user.blog}
+                                    </Link>
+                                ) : (
+                                    <Typography
+                                        variant="body2"
+                                        color="text.secondary"
+                                    >
+                                        No blog provided
+                                    </Typography>
+                                )}
                             </Box>
 
                             <Box
@@ -152,13 +187,23 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                                     fontSize="small"
                                     color="action"
                                 />
-                                <Link
-                                    href={`mailto:${user.email}`}
-                                    variant="body2"
-                                    underline="hover"
-                                >
-                                    {user.email}
-                                </Link>
+                                {user.email ? (
+                                    <Link
+                                        href={`mailto:${user.email}`}
+                                        variant="body2"
+                                        underline="hover"
+                                        sx={{ wordBreak: 'break-all' }}
+                                    >
+                                        {user.email}
+                                    </Link>
+                                ) : (
+                                    <Typography
+                                        variant="body2"
+                                        color="text.secondary"
+                                    >
+                                        No email provided
+                                    </Typography>
+                                )}
                             </Box>
                         </Stack>
                     </Stack>

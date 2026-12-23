@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useMatch, useNavigate } from 'react-router';
 
 import { AppBar, Box, Toolbar } from '@mui/material';
 
@@ -8,7 +8,9 @@ import { AccountMenu } from '@containers/accountMenu';
 import { getUserProfile, useAppDispatch } from '@store';
 
 export function Navbar() {
-    const { id } = useParams();
+    const match = useMatch('/user-details/:id');
+    const id = match?.params.id;
+
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
@@ -17,14 +19,13 @@ export function Navbar() {
     useEffect(() => {
         const trimmedId = id?.trim() || '';
 
-        if (trimmedId !== '') {
+        if (match && trimmedId !== '') {
             setSearchValue(trimmedId);
             void dispatch(getUserProfile(trimmedId));
         } else {
             setSearchValue('');
-            void navigate('/my-profile');
         }
-    }, [id, dispatch, navigate]);
+    }, [match, id, dispatch]);
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
         if (e.key === 'Enter') {

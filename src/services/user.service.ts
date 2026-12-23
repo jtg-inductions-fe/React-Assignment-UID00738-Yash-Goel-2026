@@ -1,34 +1,101 @@
-import { GITHUB_API_BASE } from '@constants';
-import type { GitHubUserSearchResponse, UserProfile } from '@types';
+import { GITHUB_AUTH_API_BASE, GITHUB_SEARCH_API_BASE } from '@constants';
+import type {
+    AuthenticatedUserProfile,
+    GitHubUserSearchResponse,
+    UserProfile,
+} from '@types';
 
 export async function fetchUserById(
     userId: string,
     signal?: AbortSignal,
 ): Promise<UserProfile> {
-    const response = await fetch(
-        `${GITHUB_API_BASE}/${encodeURIComponent(userId.trim())}`,
-        { signal },
-    );
+    let response: Response;
+
+    try {
+        response = await fetch(
+            `${GITHUB_SEARCH_API_BASE}/${encodeURIComponent(userId.trim())}`,
+            { signal },
+        );
+    } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+            throw error;
+        }
+        throw new Error(
+            'Unable to reach GitHub. Please check your internet connection.',
+        );
+    }
 
     if (!response.ok) {
         if (response.status === 404) {
             throw new Error(`User with ID "${userId}" not found.`);
         }
+        if (response.status === 403) {
+            throw new Error(
+                'GitHub API rate limit exceeded. Please try again later.',
+            );
+        }
         throw new Error(`Failed to fetch user (Status: ${response.status}).`);
     }
 
-    const data: GitHubUserSearchResponse =
-        (await response.json()) as GitHubUserSearchResponse;
+    const data = (await response.json()) as GitHubUserSearchResponse;
 
-    return {
-        avatarUrl: data.avatar_url,
-        username: data.name || 'No name specified',
-        location: data.location || 'Not specified',
-        followers: data.followers,
-        following: data.following,
-        bio: data.bio || 'No bio available.',
-        githubUrl: data.html_url,
-        blog: data.blog || 'No blogs available',
-        email: data.email || 'No email provided',
-    };
+    return data;
+}
+
+export async function Login(
+    token: string,
+    signal?: AbortSignal,
+): Promise<AuthenticatedUserProfile> {
+    let response: Response;
+
+    try {
+        response = await fetch(`${GITHUB_AUTH_API_BASE}`, {
+            signal,
+            headers: {
+                Authorization: `Bearer ${token.trim()}`,
+                Accept: 'application/vnd.github+json',
+            },
+        });
+    } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+            throw error;
+        }
+        throw new Error(
+            'Unable to reach GitHub. Please check your internet connection.',
+        );
+    }
+
+    if (!response.ok) {
+        if (response.status === 401) {
+            throw new Error('Invalid or expired GitHub personal access token.');
+        }
+
+        if (response.status === 403) {
+            const isRateLimit =
+                response.headers.get('x-ratelimit-remaining') === '0';
+            if (isRateLimit) {
+                throw new Error(
+                    'GitHub API rate limit exceeded. Please wait a bit and try again.',
+                );
+            }
+            throw new Error(
+                'Access denied. Ensure your token has the required permissions.',
+            );
+        }
+
+        if (response.status === 404) {
+            throw new Error('GitHub user not found.');
+        }
+
+        if (response.status >= 500) {
+            throw new Error(
+                'GitHub is temporarily unavailable. Please try again later.',
+            );
+        }
+
+        throw new Error(`Login failed (Status: ${response.status}).`);
+    }
+
+    const data = (await response.json()) as AuthenticatedUserProfile;
+    return data;
 }
