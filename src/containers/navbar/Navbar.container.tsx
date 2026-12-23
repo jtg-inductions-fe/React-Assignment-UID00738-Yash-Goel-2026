@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useMatch, useNavigate } from 'react-router';
 
-import { AppBar, Box, Toolbar } from '@mui/material';
+import { AppBar, Box, Button, Toolbar } from '@mui/material';
 
 import { SearchBox } from '@components';
 import { AccountMenu } from '@containers/accountMenu';
 import { searchUsers } from '@services/user.service';
-import { getUserProfile, useAppDispatch } from '@store';
+import { getUserProfile, useAppDispatch, useAppSelector } from '@store';
 import type { GitHubUserSummary } from '@types';
 
 import { SEARCH_DEBOUNCE_MS, SEARCH_LIMIT } from './Navbar.constants';
@@ -18,6 +18,9 @@ export function Navbar() {
 
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+
+    const { user, token } = useAppSelector((state) => state.userAuth);
+    const isAuthenticated = Boolean(user && token);
 
     const [searchValue, setSearchValue] = useState(id || '');
     const [options, setOptions] = useState<GitHubUserSummary[]>([]);
@@ -105,6 +108,10 @@ export function Navbar() {
         }
     };
 
+    const handleLoginClick = () => {
+        void navigate('/login');
+    };
+
     return (
         <AppBar position="sticky" color="default">
             <Toolbar
@@ -126,7 +133,13 @@ export function Navbar() {
                 </Box>
 
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <AccountMenu />
+                    {isAuthenticated ? (
+                        <AccountMenu />
+                    ) : (
+                        <Button variant="outlined" onClick={handleLoginClick}>
+                            Login
+                        </Button>
+                    )}
                 </Box>
             </Toolbar>
         </AppBar>

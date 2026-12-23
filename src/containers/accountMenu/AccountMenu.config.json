@@ -1,0 +1,12 @@
+[
+    {
+        "id": "my-profile",
+        "label": "My Profile",
+        "path": "/my-profile"
+    },
+    {
+        "id": "logout",
+        "label": "Logout",
+        "path": "/logout"
+    }
+]
