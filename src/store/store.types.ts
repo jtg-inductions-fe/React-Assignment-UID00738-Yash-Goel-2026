@@ -1,13 +1,10 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit';
 
-import { store } from '@store';
+import type { RootState, setupStore } from './store';
 
-// Infer the type of `store`
-export type AppStore = typeof store;
-export type RootState = ReturnType<AppStore['getState']>;
-// Infer the `AppDispatch` type from the store itself
+export type { RootState };
+export type AppStore = ReturnType<typeof setupStore>;
 export type AppDispatch = AppStore['dispatch'];
-// Define a reusable type describing thunk functions
 export type AppThunk<ThunkReturnType = void> = ThunkAction<
     ThunkReturnType,
     RootState,

@@ -1,3 +1,5 @@
+import { Box, CircularProgress } from '@mui/material';
+
 import { UserInfoBox } from '@components';
 import { useAppSelector } from '@store';
 
@@ -7,11 +9,11 @@ export function UserInfo() {
     );
 
     if (loading) {
-        return <p>Loading...</p>;
+        return <CircularProgress aria-label="Loading..." />;
     }
 
     if (error) {
-        return <p>Error: {error}</p>;
+        return <Box>Error: {error}</Box>;
     }
 
     if (!data) {
