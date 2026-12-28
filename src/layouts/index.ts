@@ -1,1 +1,1 @@
-export { AppLayout } from './App.layout';
+export { AppLayout } from './AppLayout';

@@ -57,7 +57,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
     h4: {
         fontSize: typographyUtil.pxToRem(18),
-        fontWeight: 600,
+        fontWeight: 500,
         lineHeight: typographyUtil.pxToRem(27),
 
         [theme.breakpoints.up('md')]: {
@@ -67,7 +67,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
     h5: {
         fontSize: typographyUtil.pxToRem(16),
-        fontWeight: 600,
+        fontWeight: 500,
         lineHeight: typographyUtil.pxToRem(24),
 
         [theme.breakpoints.up('md')]: {
@@ -77,7 +77,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
     h6: {
         fontSize: typographyUtil.pxToRem(14),
-        fontWeight: 600,
+        fontWeight: 500,
         lineHeight: typographyUtil.pxToRem(21),
 
         [theme.breakpoints.up('md')]: {
@@ -87,7 +87,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
     subtitle1: {
         fontSize: typographyUtil.pxToRem(16),
-        fontWeight: 500,
+        fontWeight: 400,
         lineHeight: typographyUtil.pxToRem(24),
 
         [theme.breakpoints.up('md')]: {
@@ -97,7 +97,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
     subtitle2: {
         fontSize: typographyUtil.pxToRem(14),
-        fontWeight: 500,
+        fontWeight: 400,
         lineHeight: typographyUtil.pxToRem(21),
 
         [theme.breakpoints.up('md')]: {

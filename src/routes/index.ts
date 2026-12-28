@@ -1,1 +1,1 @@
-export { AppRoutes } from './App.Routes';
+export { AppRoutes } from './AppRoutes';
