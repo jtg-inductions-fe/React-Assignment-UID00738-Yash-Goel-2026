@@ -1,10 +1,12 @@
 import { MemoryRouter, Route, Routes } from 'react-router';
 
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { GitHubUserSummary } from '@types';
 
+import { SEARCH_DEBOUNCE_MS, SEARCH_LIMIT } from './Navbar.constants';
 import { Navbar } from './Navbar.container';
 
 const mockNavigate = vi.fn();
@@ -27,15 +29,37 @@ vi.mock('@store', () => ({
     getUserProfile: (id: string) => mockGetUserProfile(id),
 }));
 
+const mockSearchUsers =
+    vi.fn<(query: string) => Promise<GitHubUserSummary[]>>();
+
+vi.mock('@services/user.service', () => ({
+    searchUsers: (...args: [string]) => mockSearchUsers(...args),
+}));
+
 vi.mock('@containers/accountMenu', () => ({
     AccountMenu: () => <div data-testid="account-menu">Account Menu</div>,
 }));
+
+const mockUsers: GitHubUserSummary[] = [
+    { id: 1, login: 'octocat', avatar_url: 'https://example.com/octocat.png' },
+    {
+        id: 2,
+        login: 'torvalds',
+        avatar_url: 'https://example.com/torvalds.png',
+    },
+];
 
 describe('Navbar', () => {
     beforeEach(() => {
         mockNavigate.mockClear();
         mockDispatch.mockClear();
         mockGetUserProfile.mockClear();
+        mockSearchUsers.mockReset();
+        mockSearchUsers.mockResolvedValue([]);
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
     });
 
     it('renders search input and account menu', () => {
@@ -58,15 +82,12 @@ describe('Navbar', () => {
             </MemoryRouter>,
         );
 
-        // Input pre-fills with the :id from URL
         expect(screen.getByPlaceholderText('Search User')).toHaveValue('test');
-
-        // useEffect dispatches getUserProfile with trimmed ID
         expect(mockGetUserProfile).toHaveBeenCalledWith('test');
         expect(mockDispatch).toHaveBeenCalledTimes(1);
     });
 
-    it('clears search input and navigates to /my-profile when :id param is absent or whitespace', () => {
+    it('clears search input and does not dispatch when :id param is absent', () => {
         render(
             <MemoryRouter initialEntries={['/']}>
                 <Routes>
@@ -77,7 +98,6 @@ describe('Navbar', () => {
 
         expect(screen.getByPlaceholderText('Search User')).toHaveValue('');
         expect(mockGetUserProfile).not.toHaveBeenCalled();
-        expect(mockNavigate).toHaveBeenCalledWith('/my-profile');
     });
 
     it('navigates to encoded /user-details/:id when user types an ID and presses Enter', async () => {
@@ -91,12 +111,9 @@ describe('Navbar', () => {
             </MemoryRouter>,
         );
 
-        mockNavigate.mockClear(); // Clear the initial mount navigation from useEffect
-
         const searchInput = screen.getByPlaceholderText('Search User');
         await user.type(searchInput, ' user {Enter}');
 
-        // Verifies trimming + encodeURIComponent
         expect(mockNavigate).toHaveBeenCalledWith('/user-details/user');
     });
 
@@ -118,5 +135,53 @@ describe('Navbar', () => {
         await user.type(searchInput, '   {Enter}');
 
         expect(mockNavigate).toHaveBeenCalledWith('/my-profile');
+    });
+
+    it('debounces searchUsers calls and renders autocomplete options', async () => {
+        mockSearchUsers.mockResolvedValue(mockUsers);
+        const user = userEvent.setup();
+
+        render(
+            <MemoryRouter initialEntries={['/my-profile']}>
+                <Navbar />
+            </MemoryRouter>,
+        );
+
+        const searchInput = screen.getByPlaceholderText('Search User');
+        await user.type(searchInput, 'octo');
+
+        // Should wait for debounce before calling searchUsers
+        await waitFor(
+            () => {
+                expect(mockSearchUsers).toHaveBeenCalledWith(
+                    'octo',
+                    SEARCH_LIMIT,
+                    expect.any(AbortSignal),
+                );
+            },
+            { timeout: SEARCH_DEBOUNCE_MS + 1000 },
+        );
+
+        expect(await screen.findByText('octocat')).toBeInTheDocument();
+        expect(screen.getByText('torvalds')).toBeInTheDocument();
+    });
+
+    it('navigates to /user-details/:login when selecting a user from autocomplete options', async () => {
+        mockSearchUsers.mockResolvedValue(mockUsers);
+        const user = userEvent.setup();
+
+        render(
+            <MemoryRouter initialEntries={['/my-profile']}>
+                <Navbar />
+            </MemoryRouter>,
+        );
+
+        const searchInput = screen.getByPlaceholderText('Search User');
+        await user.type(searchInput, 'octo');
+
+        const option = await screen.findByText('octocat');
+        await user.click(option);
+
+        expect(mockNavigate).toHaveBeenCalledWith('/user-details/octocat');
     });
 });

@@ -1,5 +1,10 @@
-import { GITHUB_API_BASE } from '@constants';
-import type { GitHubUserSearchResponse, UserProfile } from '@types';
+import { GITHUB_API_BASE, GITHUB_SEARCH_USERS_API } from '@constants';
+import type {
+    GitHubUserSearchResponse,
+    GitHubUsersSearchApiResponse,
+    GitHubUserSummary,
+    UserProfile,
+} from '@types';
 
 export async function fetchUserById(
     userId: string,
@@ -22,13 +27,32 @@ export async function fetchUserById(
 
     return {
         avatarUrl: data.avatar_url,
-        username: data.name || 'No name specified',
-        location: data.location || 'Not specified',
+        username: data.name || null,
+        location: data.location || null,
         followers: data.followers,
         following: data.following,
-        bio: data.bio || 'No bio available.',
+        bio: data.bio || null,
         githubUrl: data.html_url,
-        blog: data.blog || 'No blogs available',
-        email: data.email || 'No email provided',
+        blog: data.blog || null,
+        email: data.email || null,
     };
+}
+
+export async function searchUsers(
+    query: string,
+    limit = 5,
+    signal?: AbortSignal,
+): Promise<GitHubUserSummary[]> {
+    const trimmed = query.trim();
+    if (!trimmed) return [];
+
+    const url = `${GITHUB_SEARCH_USERS_API}?q=${encodeURIComponent(trimmed)}&per_page=${limit}`;
+    const response = await fetch(url, { signal });
+
+    if (!response.ok) {
+        throw new Error(`Failed to search users (Status: ${response.status}).`);
+    }
+
+    const data = (await response.json()) as GitHubUsersSearchApiResponse;
+    return data.items;
 }

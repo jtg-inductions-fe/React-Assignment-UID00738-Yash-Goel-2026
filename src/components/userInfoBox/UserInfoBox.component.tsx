@@ -15,6 +15,14 @@ import {
 
 import { UserProfile } from '@types';
 
+import {
+    FALLBACK_BIO,
+    FALLBACK_BLOG,
+    FALLBACK_EMAIL,
+    FALLBACK_LOCATION,
+    FALLBACK_NAME,
+} from './UserInfoBox.constants';
+
 export function UserInfoBox({ user }: { user: UserProfile }) {
     return (
         <Paper
@@ -39,7 +47,7 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                 >
                     <Avatar
                         src={user.avatarUrl}
-                        alt={user.username}
+                        alt={user.username || FALLBACK_NAME}
                         sx={{
                             width: { xs: 120, sm: 160 },
                             height: { xs: 120, sm: 160 },
@@ -54,12 +62,12 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                     <Stack spacing={1.5}>
                         {/* Username */}
                         <Typography variant="h4" fontWeight={700}>
-                            {user.username}
+                            {user.username || FALLBACK_NAME}
                         </Typography>
 
                         {/* Bio */}
                         <Typography variant="body1" color="text.secondary">
-                            {user.bio}
+                            {user.bio || FALLBACK_BIO}
                         </Typography>
 
                         {/* Following / Followers */}
@@ -97,7 +105,7 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                                 color="action"
                             />
                             <Typography variant="body2">
-                                {user.location}
+                                {user.location || FALLBACK_LOCATION}
                             </Typography>
                         </Box>
 
@@ -130,15 +138,24 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                                 }}
                             >
                                 <LanguageIcon fontSize="small" color="action" />
-                                <Link
-                                    href={user.blog}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    variant="body2"
-                                    underline="hover"
-                                >
-                                    {user.blog}
-                                </Link>
+                                {user.blog && user.blog !== FALLBACK_BLOG ? (
+                                    <Link
+                                        href={user.blog}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        variant="body2"
+                                        underline="hover"
+                                    >
+                                        {user.blog}
+                                    </Link>
+                                ) : (
+                                    <Typography
+                                        variant="body2"
+                                        color="text.secondary"
+                                    >
+                                        {FALLBACK_BLOG}
+                                    </Typography>
+                                )}
                             </Box>
 
                             <Box
@@ -152,13 +169,22 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                                     fontSize="small"
                                     color="action"
                                 />
-                                <Link
-                                    href={`mailto:${user.email}`}
-                                    variant="body2"
-                                    underline="hover"
-                                >
-                                    {user.email}
-                                </Link>
+                                {user.email && user.email !== FALLBACK_EMAIL ? (
+                                    <Link
+                                        href={`mailto:${user.email}`}
+                                        variant="body2"
+                                        underline="hover"
+                                    >
+                                        {user.email}
+                                    </Link>
+                                ) : (
+                                    <Typography
+                                        variant="body2"
+                                        color="text.secondary"
+                                    >
+                                        {FALLBACK_EMAIL}
+                                    </Typography>
+                                )}
                             </Box>
                         </Stack>
                     </Stack>

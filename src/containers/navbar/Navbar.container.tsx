@@ -1,42 +1,107 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useMatch, useNavigate } from 'react-router';
 
 import { AppBar, Box, Toolbar } from '@mui/material';
 
 import { SearchBox } from '@components';
 import { AccountMenu } from '@containers/accountMenu';
+import { searchUsers } from '@services/user.service';
 import { getUserProfile, useAppDispatch } from '@store';
+import type { GitHubUserSummary } from '@types';
+
+import { SEARCH_DEBOUNCE_MS, SEARCH_LIMIT } from './Navbar.constants';
 
 export function Navbar() {
-    const { id } = useParams();
+    const match = useMatch('/user-details/:id');
+    const id = match?.params.id;
+    const isUserDetailsRoute = Boolean(match);
+
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
     const [searchValue, setSearchValue] = useState(id || '');
+    const [options, setOptions] = useState<GitHubUserSummary[]>([]);
+    const [isSearching, setIsSearching] = useState(false);
 
     useEffect(() => {
         const trimmedId = id?.trim() || '';
 
-        if (trimmedId !== '') {
+        if (isUserDetailsRoute && trimmedId !== '') {
             setSearchValue(trimmedId);
             void dispatch(getUserProfile(trimmedId));
         } else {
             setSearchValue('');
-            void navigate('/my-profile');
         }
-    }, [id, dispatch, navigate]);
+    }, [isUserDetailsRoute, id, dispatch]);
+
+    // Debounced GitHub user search for autocomplete suggestions
+    useEffect(() => {
+        const trimmed = searchValue.trim();
+
+        if (!trimmed) {
+            setOptions([]);
+            setIsSearching(false);
+            return;
+        }
+
+        const controller = new AbortController();
+        const timerId = setTimeout(() => {
+            void (async () => {
+                setIsSearching(true);
+                try {
+                    const results = await searchUsers(
+                        trimmed,
+                        SEARCH_LIMIT,
+                        controller.signal,
+                    );
+                    setOptions(results);
+                } catch {
+                    if (!controller.signal.aborted) {
+                        setOptions([]);
+                    }
+                } finally {
+                    if (!controller.signal.aborted) {
+                        setIsSearching(false);
+                    }
+                }
+            })();
+        }, SEARCH_DEBOUNCE_MS);
+
+        return () => {
+            clearTimeout(timerId);
+            controller.abort();
+        };
+    }, [searchValue]);
+
+    const submitUserSearch = (rawId: string) => {
+        const trimmed = rawId.trim();
+
+        if (!trimmed) {
+            void navigate('/my-profile');
+            return;
+        }
+
+        const currentId = id?.trim() || '';
+
+        if (isUserDetailsRoute && trimmed === currentId) {
+            void dispatch(getUserProfile(trimmed));
+        } else {
+            void navigate(`/user-details/${encodeURIComponent(trimmed)}`);
+        }
+    };
+
+    const handleSelectUser = (
+        _: React.SyntheticEvent,
+        selected: string | GitHubUserSummary | null,
+    ) => {
+        if (selected && typeof selected !== 'string') {
+            submitUserSearch(selected.login);
+        }
+    };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
         if (e.key === 'Enter') {
-            const trimmedSearch = searchValue.trim();
-
-            if (trimmedSearch !== '') {
-                void navigate(
-                    `/user-details/${encodeURIComponent(trimmedSearch)}`,
-                );
-            } else {
-                void navigate('/my-profile');
-            }
+            submitUserSearch(searchValue);
         }
     };
 
@@ -49,9 +114,14 @@ export function Navbar() {
             >
                 <Box onKeyDown={handleKeyDown} sx={{ flex: 1, maxWidth: 420 }}>
                     <SearchBox
-                        value={searchValue}
-                        onChange={setSearchValue}
+                        inputValue={searchValue}
+                        onInputChange={(_, newValue) =>
+                            setSearchValue(newValue)
+                        }
+                        onChange={handleSelectUser}
                         placeholder="Search User"
+                        options={options}
+                        loading={isSearching}
                     />
                 </Box>
 

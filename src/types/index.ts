@@ -3,4 +3,6 @@ export type {
     SearchState,
     UserState,
     GitHubUserSearchResponse,
+    GitHubUsersSearchApiResponse,
+    GitHubUserSummary,
 } from './user.types';
