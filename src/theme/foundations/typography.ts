@@ -28,134 +28,134 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     h1: {
         fontSize: typographyUtil.pxToRem(30),
         fontWeight: 700,
-        lineHeight: typographyUtil.pxToRem(45),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(48),
-            lineHeight: typographyUtil.pxToRem(62.5),
+            lineHeight: 1.3,
         },
     },
     h2: {
         fontSize: typographyUtil.pxToRem(24),
         fontWeight: 700,
-        lineHeight: typographyUtil.pxToRem(36),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(36),
-            lineHeight: typographyUtil.pxToRem(47.5),
+            lineHeight: 1.32,
         },
     },
     h3: {
         fontSize: typographyUtil.pxToRem(20),
         fontWeight: 700,
-        lineHeight: typographyUtil.pxToRem(30),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(28),
-            lineHeight: typographyUtil.pxToRem(38),
+            lineHeight: 1.35,
         },
     },
     h4: {
         fontSize: typographyUtil.pxToRem(18),
         fontWeight: 500,
-        lineHeight: typographyUtil.pxToRem(27),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(24),
-            lineHeight: typographyUtil.pxToRem(32),
+            lineHeight: 1.33,
         },
     },
     h5: {
         fontSize: typographyUtil.pxToRem(16),
         fontWeight: 500,
-        lineHeight: typographyUtil.pxToRem(24),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(20),
-            lineHeight: typographyUtil.pxToRem(28),
+            lineHeight: 1.4,
         },
     },
     h6: {
         fontSize: typographyUtil.pxToRem(14),
         fontWeight: 500,
-        lineHeight: typographyUtil.pxToRem(21),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(16),
-            lineHeight: typographyUtil.pxToRem(24),
+            lineHeight: 1.5,
         },
     },
     subtitle1: {
         fontSize: typographyUtil.pxToRem(16),
         fontWeight: 400,
-        lineHeight: typographyUtil.pxToRem(24),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(18),
-            lineHeight: typographyUtil.pxToRem(27),
+            lineHeight: 1.5,
         },
     },
     subtitle2: {
         fontSize: typographyUtil.pxToRem(14),
         fontWeight: 400,
-        lineHeight: typographyUtil.pxToRem(21),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(16),
-            lineHeight: typographyUtil.pxToRem(24),
+            lineHeight: 1.5,
         },
     },
     body1: {
         fontSize: typographyUtil.pxToRem(14),
         fontWeight: 400,
-        lineHeight: typographyUtil.pxToRem(21),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(16),
-            lineHeight: typographyUtil.pxToRem(24),
+            lineHeight: 1.5,
         },
     },
     body2: {
         fontSize: typographyUtil.pxToRem(12),
         fontWeight: 400,
-        lineHeight: typographyUtil.pxToRem(18),
+        lineHeight: 1.5,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(14),
-            lineHeight: typographyUtil.pxToRem(21),
+            lineHeight: 1.5,
         },
     },
     button: {
         fontSize: typographyUtil.pxToRem(14),
         fontWeight: 600,
-        lineHeight: typographyUtil.pxToRem(20),
+        lineHeight: 1.43,
         textTransform: 'none',
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(16),
-            lineHeight: typographyUtil.pxToRem(24),
+            lineHeight: 1.5,
         },
     },
     caption: {
         fontSize: typographyUtil.pxToRem(11),
         fontWeight: 400,
-        lineHeight: typographyUtil.pxToRem(16),
+        lineHeight: 1.45,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(12),
-            lineHeight: typographyUtil.pxToRem(18),
+            lineHeight: 1.5,
         },
     },
     overline: {
         fontSize: typographyUtil.pxToRem(10),
         fontWeight: 600,
-        lineHeight: typographyUtil.pxToRem(15),
+        lineHeight: 1.5,
         letterSpacing: '0.08em',
         textTransform: 'uppercase',
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(12),
-            lineHeight: typographyUtil.pxToRem(18),
+            lineHeight: 1.5,
         },
     },
 });

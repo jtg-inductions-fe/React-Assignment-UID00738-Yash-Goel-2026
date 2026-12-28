@@ -4,15 +4,10 @@
         "paths": {
             "@assets/*": ["assets/*"],
             "@constants": ["constants/index.ts"],
-            "@constants/*": ["constants/*"],
             "@theme": ["theme/index.ts"],
-            "@theme/*": ["theme/*"],
             "@routes": ["routes/index.ts"],
-            "@routes/*": ["routes/*"],
             "@store": ["store/index.ts"],
-            "@store/*": ["store/*"],
-            "@layouts": ["layouts/index.ts"],
-            "@layouts/*": ["layouts/*"]
+            "@layouts": ["layouts/index.ts"]
         }
     }
 }

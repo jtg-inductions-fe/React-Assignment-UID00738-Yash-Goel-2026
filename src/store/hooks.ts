@@ -1,4 +1,3 @@
-// This file re-exports pre-typed Redux hooks.
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { AppDispatch, RootState } from './store.types';
