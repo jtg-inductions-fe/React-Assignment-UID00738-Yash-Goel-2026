@@ -13,7 +13,9 @@ import {
     Typography,
 } from '@mui/material';
 
-import { UserProfile } from '@types';
+import { AuthenticatedUserProfile, UserProfile } from '@types';
+
+
 
 import {
     FALLBACK_BIO,
@@ -23,7 +25,7 @@ import {
     FALLBACK_NAME,
 } from './UserInfoBox.constants';
 
-export function UserInfoBox({ user }: { user: UserProfile }) {
+export function UserInfoBox({ user }: { user: UserProfile | AuthenticatedUserProfile }) {
     return (
         <Paper
             elevation={2}
@@ -46,8 +48,8 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                     }}
                 >
                     <Avatar
-                        src={user.avatarUrl}
-                        alt={user.username || FALLBACK_NAME}
+                        alt={user.name || FALLBACK_NAME}
+                        src={user.avatar_url}
                         sx={{
                             width: { xs: 120, sm: 160 },
                             height: { xs: 120, sm: 160 },
@@ -62,7 +64,7 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                     <Stack spacing={1.5}>
                         {/* Username */}
                         <Typography variant="h4" fontWeight={700}>
-                            {user.username || FALLBACK_NAME}
+                            {user.name || FALLBACK_NAME}
                         </Typography>
 
                         {/* Bio */}
@@ -88,7 +90,10 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                                 </strong>{' '}
                                 followers
                                 {' · '}
-                                <strong>{user.following}</strong> following
+                                <strong>
+                                    {user.following.toLocaleString()}
+                                </strong>{' '}
+                                following
                             </Typography>
                         </Box>
 
@@ -120,13 +125,14 @@ export function UserInfoBox({ user }: { user: UserProfile }) {
                             >
                                 <GitHubIcon fontSize="small" color="action" />
                                 <Link
-                                    href={user.githubUrl}
+                                    href={user.html_url}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     variant="body2"
                                     underline="hover"
+                                    sx={{ wordBreak: 'break-all' }}
                                 >
-                                    {user.githubUrl}
+                                    {user.html_url}
                                 </Link>
                             </Box>
 

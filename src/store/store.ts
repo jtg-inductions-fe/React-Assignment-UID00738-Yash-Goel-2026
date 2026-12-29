@@ -1,8 +1,10 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
+import UserAuthReducer from './authSlice/auth.slice';
 import UserSearchReducer from './userSearchSlice/userSearch.slice';
 
 export const rootReducer = combineReducers({
+    userAuth: UserAuthReducer,
     userSearch: UserSearchReducer,
 });
 

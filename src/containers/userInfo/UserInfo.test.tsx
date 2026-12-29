@@ -13,20 +13,21 @@ vi.mock('@store', () => ({
 vi.mock('@components', () => ({
     UserInfoBox: ({ user }: { user: UserProfile }) => (
         <div data-testid="user-info-box">
-            <span>{user.username}</span>
+            <span>{user.name ?? user.login}</span>
             <span>{user.location}</span>
         </div>
     ),
 }));
 
 const mockUserProfile: UserProfile = {
-    avatarUrl: 'https://githubusercontent.com',
-    username: 'octocat',
+    avatar_url: 'https://githubusercontent.com',
+    login: 'octocat',
+    name: 'octocat',
     location: 'San Francisco',
     followers: 1200,
     following: 15,
     bio: 'GitHub mascot',
-    githubUrl: 'https://github.com',
+    html_url: 'https://github.com',
     blog: 'https://github.blog',
     email: 'octocat@github.com',
 };

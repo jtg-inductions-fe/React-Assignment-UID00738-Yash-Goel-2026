@@ -30,10 +30,17 @@ vi.mock('@store', () => ({
 }));
 
 const mockSearchUsers =
-    vi.fn<(query: string) => Promise<GitHubUserSummary[]>>();
+    vi.fn<
+        (
+            query: string,
+            limit?: number,
+            signal?: AbortSignal,
+        ) => Promise<GitHubUserSummary[]>
+    >();
 
 vi.mock('@services/user.service', () => ({
-    searchUsers: (...args: [string]) => mockSearchUsers(...args),
+    searchUsers: (query: string, limit?: number, signal?: AbortSignal) =>
+        mockSearchUsers(query, limit, signal),
 }));
 
 vi.mock('@containers/accountMenu', () => ({
@@ -87,7 +94,7 @@ describe('Navbar', () => {
         expect(mockDispatch).toHaveBeenCalledTimes(1);
     });
 
-    it('clears search input and does not dispatch when :id param is absent', () => {
+    it('clears search input and does not dispatch or redirect when :id param is absent', () => {
         render(
             <MemoryRouter initialEntries={['/']}>
                 <Routes>
@@ -98,6 +105,7 @@ describe('Navbar', () => {
 
         expect(screen.getByPlaceholderText('Search User')).toHaveValue('');
         expect(mockGetUserProfile).not.toHaveBeenCalled();
+        expect(mockNavigate).not.toHaveBeenCalled();
     });
 
     it('navigates to encoded /user-details/:id when user types an ID and presses Enter', async () => {
