@@ -1,11 +1,16 @@
-   
-import { GITHUB_AUTH_API_BASE, GITHUB_SEARCH_API_BASE, GITHUB_SEARCH_USERS_API } from '@constants';
+import {
+    GITHUB_AUTH_API_BASE,
+    GITHUB_FOLLOW_USER_API,
+    GITHUB_SEARCH_API_BASE,
+    GITHUB_SEARCH_USERS_API,
+    GITHUB_USER_FOLLOWERS_API,
+} from '@constants';
 import type {
     AuthenticatedUserProfile,
     GitHubUserSearchResponse,
-    UserProfile,
     GitHubUsersSearchApiResponse,
     GitHubUserSummary,
+    UserProfile,
 } from '@types';
 
 export async function fetchUserById(
@@ -120,4 +125,53 @@ export async function searchUsers(
 
     const data = (await response.json()) as GitHubUsersSearchApiResponse;
     return data.items;
+}
+
+export async function followUser(userId: string, token: string): Promise<void> {
+    const trimmedUserId = userId.trim();
+
+    const response = await fetch(
+        `${GITHUB_FOLLOW_USER_API}/${encodeURIComponent(trimmedUserId)}`,
+        {
+            method: 'PUT',
+            headers: {
+                Accept: 'application/vnd.github+json',
+                Authorization: `Bearer ${token.trim()}`,
+            },
+        },
+    );
+
+    if (response.status !== 204) {
+        throw new Error(`Failed to follow user (Status: ${response.status}).`);
+    }
+}
+
+export async function fetchUserFollowers(
+    userId: string,
+): Promise<UserProfile[]> {
+    const trimmedUserId = userId.trim();
+    const url = GITHUB_USER_FOLLOWERS_API.replace(
+        ':userId',
+        encodeURIComponent(trimmedUserId),
+    );
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error(`User "${trimmedUserId}" not found.`);
+            }
+            throw new Error(
+                `GitHub API error: ${response.status} ${response.statusText}`,
+            );
+        }
+
+        const data = (await response.json()) as UserProfile[];
+        return data;
+    } catch (error) {
+        throw error instanceof Error
+            ? error
+            : new Error('An unexpected error occurred');
+    }
 }

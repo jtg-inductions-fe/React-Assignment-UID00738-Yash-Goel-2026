@@ -6,16 +6,13 @@ import PeopleOutlineIcon from '@mui/icons-material/PeopleOutline';
 import {
     Avatar,
     Box,
+    Button,
     Grid,
     Link,
     Paper,
     Stack,
     Typography,
 } from '@mui/material';
-
-import { AuthenticatedUserProfile, UserProfile } from '@types';
-
-
 
 import {
     FALLBACK_BIO,
@@ -24,8 +21,15 @@ import {
     FALLBACK_LOCATION,
     FALLBACK_NAME,
 } from './UserInfoBox.constants';
+import { UserInfoBoxProps } from './UserInfoBox.types';
 
-export function UserInfoBox({ user }: { user: UserProfile | AuthenticatedUserProfile }) {
+export function UserInfoBox({
+    user,
+    isAuthenticated = false,
+    followClickHandler,
+    followLoading = false,
+    isFollowing = false,
+}: UserInfoBoxProps) {
     return (
         <Paper
             elevation={2}
@@ -62,10 +66,31 @@ export function UserInfoBox({ user }: { user: UserProfile | AuthenticatedUserPro
                 {/* Right Half: User Details */}
                 <Grid item xs={12} sm={8}>
                     <Stack spacing={1.5}>
-                        {/* Username */}
-                        <Typography variant="h4" fontWeight={700}>
-                            {user.name || FALLBACK_NAME}
-                        </Typography>
+                        {/* Username and follow button*/}
+                        <Stack
+                            direction={'row'}
+                            sx={{
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                            }}
+                        >
+                            <Typography variant="h4" fontWeight={700}>
+                                {user.name || FALLBACK_NAME}
+                            </Typography>
+                            {isAuthenticated && (
+                                <Button
+                                    variant="contained"
+                                    disabled={isFollowing || followLoading}
+                                    onClick={followClickHandler}
+                                >
+                                    {followLoading
+                                        ? 'FOLLOWING...'
+                                        : isFollowing
+                                          ? 'FOLLOWING'
+                                          : 'FOLLOW'}
+                                </Button>
+                            )}
+                        </Stack>
 
                         {/* Bio */}
                         <Typography variant="body1" color="text.secondary">

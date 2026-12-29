@@ -44,10 +44,17 @@ export interface GitHubUserSearchResponse {
     html_url: string;
 }
 
+export interface FollowState {
+    loading: boolean;
+    error: string | null;
+    isFollowing: boolean;
+}
+
 export interface SearchState {
     data: UserProfile | null;
     loading: boolean;
     error: string | null;
+    follow: FollowState;
 }
 
 export interface UserState {
