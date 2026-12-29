@@ -7,7 +7,16 @@
             "@theme": ["theme/index.ts"],
             "@routes": ["routes/index.ts"],
             "@store": ["store/index.ts"],
-            "@layouts": ["layouts/index.ts"]
+            "@layouts": ["layouts/index.ts"],
+            "@types": ["types/index.ts"],
+            "@components": ["components/index.ts"],
+            "@components/*": ["components/*"],
+            "@pages": ["pages/index.ts"],
+            "@containers": ["containers/index.ts"],
+            "@containers/*": ["containers/*"],
+            "@services": ["services/index.ts"],
+            "@services/*": ["services/*"],
+            "@guards": ["guards/index.ts"],
         }
     }
 }
