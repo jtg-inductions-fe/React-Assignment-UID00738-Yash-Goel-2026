@@ -24,13 +24,17 @@ const mockGetUserProfile = vi.fn((id: string) => ({
     payload: id,
 }));
 
-let mockAuthState: {
+type MockAuthState = {
     user: { login: string; avatar_url?: string } | null;
     token: string | null;
-} = {
+};
+
+const defaultAuthState: MockAuthState = {
     user: { login: 'octocat', avatar_url: 'https://example.com/avatar.png' },
     token: 'mock-token',
 };
+
+let mockAuthState: MockAuthState = { ...defaultAuthState };
 
 vi.mock('@store', () => ({
     useAppDispatch: () => mockDispatch,
@@ -69,6 +73,7 @@ const mockUsers: GitHubUserSummary[] = [
 
 describe('Navbar', () => {
     beforeEach(() => {
+        mockAuthState = { ...defaultAuthState };
         mockNavigate.mockClear();
         mockDispatch.mockClear();
         mockGetUserProfile.mockClear();
@@ -124,20 +129,30 @@ describe('Navbar', () => {
         expect(mockNavigate).toHaveBeenCalledWith('/login');
     });
 
-    it('renders Login button when only user or token is present (partial session)', () => {
-        mockAuthState = { user: { login: 'octocat' }, token: null };
+    it.each<MockAuthState>([
+        { user: { login: 'octocat' }, token: null },
+        { user: null, token: 'mock-token' },
+    ])(
+        'renders Login button when only user or token is present (partial session: %o)',
+        (partialState) => {
+            mockAuthState = partialState;
 
-        render(
-            <MemoryRouter initialEntries={['/user-details/ameer-wajid-ali']}>
-                <Navbar />
-            </MemoryRouter>,
-        );
+            render(
+                <MemoryRouter
+                    initialEntries={['/user-details/ameer-wajid-ali']}
+                >
+                    <Navbar />
+                </MemoryRouter>,
+            );
 
-        expect(
-            screen.getByRole('button', { name: 'Login' }),
-        ).toBeInTheDocument();
-        expect(screen.queryByTestId('account-menu')).not.toBeInTheDocument();
-    });
+            expect(
+                screen.getByRole('button', { name: 'Login' }),
+            ).toBeInTheDocument();
+            expect(
+                screen.queryByTestId('account-menu'),
+            ).not.toBeInTheDocument();
+        },
+    );
 
     it('syncs search box with route :id param and dispatches getUserProfile on mount', () => {
         render(
