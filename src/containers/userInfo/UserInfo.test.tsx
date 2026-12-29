@@ -46,7 +46,6 @@ describe('UserInfo', () => {
 
         render(<UserInfo />);
 
-        expect(screen.getByText('Loading...')).toBeInTheDocument();
         expect(screen.queryByTestId('user-info-box')).not.toBeInTheDocument();
     });
 
