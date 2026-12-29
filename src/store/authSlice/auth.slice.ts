@@ -82,7 +82,13 @@ const authSlice = createAppSlice({
                     saveSession(action.payload, action.meta.arg.token);
                 },
                 rejected: (state, action) => {
-                    if (action.meta.aborted) return;
+                    if (action.meta.aborted) {
+                        if (state.status === 'loading') {
+                            state.status = 'idle';
+                        }
+                        state.error = null;
+                        return;
+                    }
 
                     state.status = 'failed';
                     state.error =

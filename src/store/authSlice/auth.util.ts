@@ -5,13 +5,21 @@ export const saveSession = (
     user: AuthenticatedUserProfile,
     token: string,
 ): void => {
-    localStorage.setItem(USER_INFO_STORAGE_KEY, JSON.stringify(user));
-    localStorage.setItem(USER_TOKEN_STORAGE_KEY, token);
+    try {
+        localStorage.setItem(USER_INFO_STORAGE_KEY, JSON.stringify(user));
+        localStorage.setItem(USER_TOKEN_STORAGE_KEY, token);
+    } catch {
+        // Ignore storage errors (quota exceeded, blocked storage) so in-memory auth succeeds
+    }
 };
 
 export const clearSession = (): void => {
-    localStorage.removeItem(USER_INFO_STORAGE_KEY);
-    localStorage.removeItem(USER_TOKEN_STORAGE_KEY);
+    try {
+        localStorage.removeItem(USER_INFO_STORAGE_KEY);
+        localStorage.removeItem(USER_TOKEN_STORAGE_KEY);
+    } catch {
+        // Ignore storage errors so in-memory logout and redirect still complete
+    }
 };
 
 export const getStoredSession = (): {

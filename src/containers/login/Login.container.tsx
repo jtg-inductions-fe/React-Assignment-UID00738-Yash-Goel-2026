@@ -33,8 +33,6 @@ export const LoginFormContainer = () => {
 
         if (!trimmedUsername) {
             errors.username = 'Username is required.';
-        } else if (trimmedUsername.length < 3) {
-            errors.username = 'Username must be at least 3 characters.';
         }
 
         if (!trimmedToken) {
