@@ -175,3 +175,39 @@ export async function fetchUserFollowers(
             : new Error('An unexpected error occurred');
     }
 }
+
+export async function fetchSuggestedUsers(
+    since = 0,
+    perPage = 3,
+    signal?: AbortSignal,
+): Promise<GitHubUserSummary[]> {
+    let response: Response;
+
+    try {
+        response = await fetch(
+            `${GITHUB_SEARCH_API_BASE}?since=${since}&per_page=${perPage}`,
+            { signal },
+        );
+    } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+            throw error;
+        }
+        throw new Error(
+            'Unable to reach GitHub. Please check your internet connection.',
+        );
+    }
+
+    if (!response.ok) {
+        if (response.status === 403) {
+            throw new Error(
+                'GitHub API rate limit exceeded. Please try again later.',
+            );
+        }
+        throw new Error(
+            `Failed to fetch suggested users (Status: ${response.status}).`,
+        );
+    }
+
+    const data = (await response.json()) as GitHubUserSummary[];
+    return data;
+}

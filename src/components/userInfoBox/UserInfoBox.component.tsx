@@ -6,13 +6,14 @@ import PeopleOutlineIcon from '@mui/icons-material/PeopleOutline';
 import {
     Avatar,
     Box,
-    Button,
     Grid,
     Link,
     Paper,
     Stack,
     Typography,
 } from '@mui/material';
+
+import { FollowButton } from '@components/followButton';
 
 import {
     FALLBACK_BIO,
@@ -78,17 +79,11 @@ export function UserInfoBox({
                                 {user.name || FALLBACK_NAME}
                             </Typography>
                             {isAuthenticated && (
-                                <Button
-                                    variant="contained"
-                                    disabled={isFollowing || followLoading}
+                                <FollowButton
+                                    isFollowing={isFollowing}
+                                    loading={followLoading}
                                     onClick={followClickHandler}
-                                >
-                                    {followLoading
-                                        ? 'FOLLOWING...'
-                                        : isFollowing
-                                          ? 'FOLLOWING'
-                                          : 'FOLLOW'}
-                                </Button>
+                                />
                             )}
                         </Stack>
 
