@@ -1,3 +1,6 @@
+import { MemoryRouter } from 'react-router';
+
+import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { followUser, useAppDispatch, useAppSelector } from '@store';
@@ -46,6 +49,7 @@ vi.mock('@components', () => ({
             )}
         </div>
     ),
+    SuggestionBox: () => <div data-testid="suggestion-box" />,
 }));
 
 const mockUserProfile: UserProfile = {
@@ -75,6 +79,18 @@ const baseSearchState: SearchState = {
 describe('UserInfo', () => {
     const mockDispatch = vi.fn();
 
+    const renderWithRouter = (
+        ui: ReactElement,
+        initialEntries = ['/user-details/octocat'],
+    ) =>
+        render(ui, {
+            wrapper: ({ children }) => (
+                <MemoryRouter initialEntries={initialEntries}>
+                    {children}
+                </MemoryRouter>
+            ),
+        });
+
     const mockStoreState = (
         searchOverrides: Partial<SearchState> = {},
         authOverrides: {
@@ -103,7 +119,7 @@ describe('UserInfo', () => {
     it('renders loading state when loading is true', () => {
         mockStoreState({ loading: true });
 
-        render(<UserInfo />);
+        renderWithRouter(<UserInfo />);
 
         expect(screen.getByLabelText('Loading...')).toBeInTheDocument();
         expect(screen.queryByTestId('user-info-box')).not.toBeInTheDocument();
@@ -112,7 +128,7 @@ describe('UserInfo', () => {
     it('renders error message when error exists', () => {
         mockStoreState({ error: 'User not found' });
 
-        render(<UserInfo />);
+        renderWithRouter(<UserInfo />);
 
         expect(screen.getByText('Error: User not found')).toBeInTheDocument();
         expect(screen.queryByTestId('user-info-box')).not.toBeInTheDocument();
@@ -121,7 +137,7 @@ describe('UserInfo', () => {
     it('renders nothing when data is null and not loading or errored', () => {
         mockStoreState();
 
-        const { container } = render(<UserInfo />);
+        const { container } = renderWithRouter(<UserInfo />);
 
         expect(container).toBeEmptyDOMElement();
     });
@@ -129,7 +145,7 @@ describe('UserInfo', () => {
     it('renders UserInfoBox with user profile data when data is present', () => {
         mockStoreState({ data: mockUserProfile });
 
-        render(<UserInfo />);
+        renderWithRouter(<UserInfo />);
 
         expect(screen.getByTestId('user-info-box')).toBeInTheDocument();
         expect(screen.getByText('octocat')).toBeInTheDocument();
@@ -145,7 +161,7 @@ describe('UserInfo', () => {
             },
         );
 
-        render(<UserInfo />);
+        renderWithRouter(<UserInfo />);
 
         fireEvent.click(screen.getByRole('button', { name: 'FOLLOW' }));
 
@@ -166,7 +182,7 @@ describe('UserInfo', () => {
             },
         });
 
-        render(<UserInfo />);
+        renderWithRouter(<UserInfo />);
 
         expect(screen.getByText('Failed to follow user')).toBeInTheDocument();
         expect(screen.getByTestId('user-info-box')).toBeInTheDocument();
