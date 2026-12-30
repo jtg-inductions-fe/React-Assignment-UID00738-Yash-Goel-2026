@@ -6,4 +6,5 @@ export interface UserInfoBoxProps {
     followClickHandler?: () => void;
     followLoading?: boolean;
     isFollowing?: boolean;
+    onFollowersClick?: () => void;
 }

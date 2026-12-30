@@ -30,6 +30,7 @@ export function UserInfoBox({
     followClickHandler,
     followLoading = false,
     isFollowing = false,
+    onFollowersClick,
 }: UserInfoBoxProps) {
     return (
         <Paper
@@ -105,10 +106,20 @@ export function UserInfoBox({
                                 color="action"
                             />
                             <Typography variant="body2">
-                                <strong>
-                                    {user.followers.toLocaleString()}
-                                </strong>{' '}
-                                followers
+                                <Link
+                                    component="button"
+                                    type="button"
+                                    variant="body2"
+                                    underline="hover"
+                                    color="inherit"
+                                    onClick={onFollowersClick}
+                                    sx={{ verticalAlign: 'baseline' }}
+                                >
+                                    <strong>
+                                        {user.followers.toLocaleString()}
+                                    </strong>{' '}
+                                    followers
+                                </Link>
                                 {' · '}
                                 <strong>
                                     {user.following.toLocaleString()}

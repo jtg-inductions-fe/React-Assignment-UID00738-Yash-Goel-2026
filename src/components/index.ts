@@ -6,6 +6,8 @@ export { LoginForm } from './login';
 export { ActionMenu } from './actionMenu';
 export { SuggestionBox } from './suggestionBox';
 export { FollowButton } from './followButton';
+export * from './userFollowerCard';
+export * from './userFollowers';
 
 export type {
     ActionMenuItem,

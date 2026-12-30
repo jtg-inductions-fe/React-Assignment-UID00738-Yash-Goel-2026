@@ -148,32 +148,46 @@ export async function followUser(userId: string, token: string): Promise<void> {
 
 export async function fetchUserFollowers(
     userId: string,
-): Promise<UserProfile[]> {
+    page = 1,
+    perPage = 30,
+    signal?: AbortSignal,
+): Promise<GitHubUserSummary[]> {
     const trimmedUserId = userId.trim();
-    const url = GITHUB_USER_FOLLOWERS_API.replace(
+    const baseUrl = GITHUB_USER_FOLLOWERS_API.replace(
         ':userId',
         encodeURIComponent(trimmedUserId),
     );
+    const url = `${baseUrl}?page=${page}&per_page=${perPage}`;
+
+    let response: Response;
 
     try {
-        const response = await fetch(url);
+        response = await fetch(url, { signal });
+    } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+            throw error;
+        }
+        throw new Error(
+            'Unable to reach GitHub. Please check your internet connection.',
+        );
+    }
 
-        if (!response.ok) {
-            if (response.status === 404) {
-                throw new Error(`User "${trimmedUserId}" not found.`);
-            }
+    if (!response.ok) {
+        if (response.status === 404) {
+            throw new Error(`User "${trimmedUserId}" not found.`);
+        }
+        if (response.status === 403) {
             throw new Error(
-                `GitHub API error: ${response.status} ${response.statusText}`,
+                'GitHub API rate limit exceeded. Please try again later.',
             );
         }
-
-        const data = (await response.json()) as UserProfile[];
-        return data;
-    } catch (error) {
-        throw error instanceof Error
-            ? error
-            : new Error('An unexpected error occurred');
+        throw new Error(
+            `Failed to fetch followers (Status: ${response.status}).`,
+        );
     }
+
+    const data = (await response.json()) as GitHubUserSummary[];
+    return data;
 }
 
 export async function fetchSuggestedUsers(
