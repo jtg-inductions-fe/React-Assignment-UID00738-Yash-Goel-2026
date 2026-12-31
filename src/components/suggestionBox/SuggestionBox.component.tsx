@@ -17,6 +17,7 @@ export function SuggestionBox({
     loading,
     error,
     followError,
+    replaceError,
     canFollow,
     onRefresh,
     onFollow,
@@ -49,6 +50,12 @@ export function SuggestionBox({
             {followError && (
                 <Alert severity="error" sx={{ mb: 2 }}>
                     {followError}
+                </Alert>
+            )}
+
+            {replaceError && (
+                <Alert severity="warning" sx={{ mb: 2 }}>
+                    {replaceError}
                 </Alert>
             )}
 

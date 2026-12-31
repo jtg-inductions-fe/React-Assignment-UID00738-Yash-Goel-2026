@@ -9,4 +9,5 @@ export interface SuggestionBoxProps {
     onRefresh: () => void;
     onFollow: (login: string) => void;
     onRemove: (login: string) => void;
+    replaceError?: string | null;
 }

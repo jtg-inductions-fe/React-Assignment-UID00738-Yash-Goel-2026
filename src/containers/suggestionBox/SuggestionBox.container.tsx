@@ -18,6 +18,7 @@ export function SuggestionBoxContainer() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [followError, setFollowError] = useState<string | null>(null);
+    const [replaceError, setReplaceError] = useState<string | null>(null);
     const sinceCursorRef = useRef<number>(0);
 
     const canFollow = Boolean(currentUser && token);
@@ -26,6 +27,7 @@ export function SuggestionBoxContainer() {
         setLoading(true);
         setError(null);
         setFollowError(null);
+        setReplaceError(null);
 
         try {
             const users = await fetchSuggestedUsers(
@@ -63,6 +65,7 @@ export function SuggestionBoxContainer() {
 
     const handleRemove = async (login: string) => {
         setFollowError(null);
+        setReplaceError(null);
 
         try {
             const [replacement] = await fetchSuggestedUsers(
@@ -82,7 +85,10 @@ export function SuggestionBoxContainer() {
                 );
             }
         } catch (err) {
-            setError(
+            setSuggestions((prev) =>
+                prev.filter((user) => user.login !== login),
+            );
+            setReplaceError(
                 err instanceof Error
                     ? err.message
                     : 'Failed to load replacement suggestion.',
@@ -110,6 +116,7 @@ export function SuggestionBoxContainer() {
             loading={loading}
             error={error}
             followError={followError}
+            replaceError={replaceError}
             canFollow={canFollow}
             onRefresh={handleRefresh}
             onFollow={(login) => void handleFollow(login)}
