@@ -1,6 +1,7 @@
 export type {
     UserProfile,
     SearchState,
+    FollowState,
     UserState,
     GitHubUserSearchResponse,
     GitHubUsersSearchApiResponse,

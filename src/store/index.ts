@@ -5,6 +5,7 @@ export { useAppDispatch, useAppSelector } from './hooks';
 export {
     clearUserSearch,
     getUserProfile,
+    followUser,
 } from './userSearchSlice/userSearch.slice';
 
 export { login, logout, clearAuthError } from './authSlice/auth.slice';

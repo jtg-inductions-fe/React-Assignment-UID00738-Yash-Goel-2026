@@ -13,9 +13,7 @@ import {
     Typography,
 } from '@mui/material';
 
-import { AuthenticatedUserProfile, UserProfile } from '@types';
-
-
+import { FollowButton } from '@components/followButton';
 
 import {
     FALLBACK_BIO,
@@ -24,8 +22,16 @@ import {
     FALLBACK_LOCATION,
     FALLBACK_NAME,
 } from './UserInfoBox.constants';
+import { UserInfoBoxProps } from './UserInfoBox.types';
 
-export function UserInfoBox({ user }: { user: UserProfile | AuthenticatedUserProfile }) {
+export function UserInfoBox({
+    user,
+    isAuthenticated = false,
+    followClickHandler,
+    followLoading = false,
+    isFollowing = false,
+    onFollowersClick,
+}: UserInfoBoxProps) {
     return (
         <Paper
             elevation={2}
@@ -62,10 +68,25 @@ export function UserInfoBox({ user }: { user: UserProfile | AuthenticatedUserPro
                 {/* Right Half: User Details */}
                 <Grid item xs={12} sm={8}>
                     <Stack spacing={1.5}>
-                        {/* Username */}
-                        <Typography variant="h4" fontWeight={700}>
-                            {user.name || FALLBACK_NAME}
-                        </Typography>
+                        {/* Username and follow button*/}
+                        <Stack
+                            direction={'row'}
+                            sx={{
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                            }}
+                        >
+                            <Typography variant="h4" fontWeight={700}>
+                                {user.name || FALLBACK_NAME}
+                            </Typography>
+                            {isAuthenticated && (
+                                <FollowButton
+                                    isFollowing={isFollowing}
+                                    loading={followLoading}
+                                    onClick={followClickHandler}
+                                />
+                            )}
+                        </Stack>
 
                         {/* Bio */}
                         <Typography variant="body1" color="text.secondary">
@@ -85,10 +106,20 @@ export function UserInfoBox({ user }: { user: UserProfile | AuthenticatedUserPro
                                 color="action"
                             />
                             <Typography variant="body2">
-                                <strong>
-                                    {user.followers.toLocaleString()}
-                                </strong>{' '}
-                                followers
+                                <Link
+                                    component="button"
+                                    type="button"
+                                    variant="body2"
+                                    underline="hover"
+                                    color="inherit"
+                                    onClick={onFollowersClick}
+                                    sx={{ verticalAlign: 'baseline' }}
+                                >
+                                    <strong>
+                                        {user.followers.toLocaleString()}
+                                    </strong>{' '}
+                                    followers
+                                </Link>
                                 {' · '}
                                 <strong>
                                     {user.following.toLocaleString()}
